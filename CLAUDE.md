@@ -1,7 +1,200 @@
-# Job Application Assistant for [YOUR_NAME]
+# CLAUDE.md
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+---
+
+# Part I: Developer Guide
+
+## Project Overview
+
+**ai-job-search** is a universal, Claude-Code-native framework that turns AI into a full-stack job application assistant. The core workflow (profile setup, job evaluation, and application drafting) is language- and country-agnostic. Portal-specific search skills are provided for the Danish market (Jobindex, Jobnet, Jobbank, Jobdanmark) as reference implementations; the architecture supports adding custom portals for any market via `/add-portal`.
+
+**Key principles:**
+- **Template-first design** — this repo is meant to be forked and personalized; upstream stays placeholders, forks get populated profiles
+- **Claude-Code-native** — the entire workflow runs via Claude Code skills and commands, not external scripts or orchestration
+- **Universal customization** — users add their own LaTeX templates (`/add-template`) and job-portal integrations (`/add-portal`) via in-tool workflows that auto-generate and test
+
+## Architecture at a Glance
+
+```
+CLAUDE.md (Candidate Profile)
+    ↓
+.claude/skills/ (Workflow Logic)
+├── job-application-assistant/ (Core skill: profile, evaluation, writing)
+├── job-scraper/ (Portal search orchestration)
+└── upskill/ (Skill-gap analysis)
+
+.claude/commands/ (High-level workflows)
+├── /apply (Full application: fit → draft → review → compile → ATS-check)
+├── /scrape (Search portals, deduplicate, rank by fit)
+├── /setup (Onboard profile from documents or interview)
+├── /interview (Prep for scheduled interviews)
+├── /rank (Batch-score new postings)
+├── /expand (Enrich profile from GitHub, portfolio, publications)
+├── /upskill (Analyze skill gaps vs. tracked jobs)
+├── /add-template (Register custom CV/cover-letter templates)
+├── /add-portal (Generate job-portal search skill for your market)
+├── /outcome (Archive submitted applications, record results)
+└── /reset (Wipe profile or documents)
+
+.agents/skills/ (Portal Search CLIs)
+├── linkedin-search/ (Public endpoints, country-agnostic)
+├── freehire-search/ (REST API, tech-focused, multi-market)
+└── *-search/ (Danish portals: jobindex, jobbank, jobdanmark, jobnet)
+
+cv/ & cover_letters/ (LaTeX Templates)
+├── main_example.tex (moderncv, banking style, lualatex)
+└── cover_example.tex (custom cover.cls, xelatex)
+
+templates/ (Custom templates registered via /add-template)
+documents/ (Career source materials for /setup and /expand)
+```
+
+## Key Directories and Their Purposes
+
+| Path | Purpose |
+|------|---------|
+| `CLAUDE.md` | Candidate profile (name, education, experience, skills, goals) — populated by `/setup` or manually edited. This is the **source of truth** for all evaluation, CV/cover-letter tailoring, and interview prep. |
+| `.claude/skills/` | Markdown specs that define skill logic and data flows (what Claude does, which tools it uses, what files it reads/writes). Each skill is a multi-file package with a `SKILL.md` entry point. |
+| `.claude/commands/` | High-level workflow entry points (`/apply`, `/scrape`, `/setup`, etc.) — each is a `.md` file that Claude reads and executes as an agentic workflow. |
+| `.claude/settings.json` | Permission grants for tools and CLIs. Tightly scoped (read-only on documents, write only on output folders, specific bun CLI paths). |
+| `.agents/skills/*/cli/` | TypeScript job-portal search CLIs. Each tool implements `search` and `detail` commands, accepts `--format json\|table\|plain`, and handles backoff on rate-limits. |
+| `cv/` | LaTeX CV templates. Stock template is `moderncv` (banking style), compiled with `lualatex`. Customization via `/add-template` stores variants here. |
+| `cover_letters/` | LaTeX cover-letter template (`cover.cls` + Raleway/Lato fonts), compiled with `xelatex`. |
+| `templates/` | Custom CV/cover-letter templates registered via `/add-template`. Each template includes a `.template.tex` file (with `[PLACEHOLDER]` tokens) and a `.instructions.md` file (compile engine, fonts, page limits, style rules). |
+| `documents/` | Career source materials: CV PDFs, LinkedIn exports, diplomas, reference letters, past applications. Used by `/setup` Path A (folder-based onboarding) and `/expand` (competency enrichment). |
+| `job_scraper/` | Scraper state: `seen_jobs.json` (deduplicated job IDs), `search_queries.md` (configured search strategy). |
+| `tools/` | Python utility scripts: `lint_skills.py` (CI), `security_guards.py` (CI), `convert_salary_excel.py` (optional salary tool). |
+| `upskill/` | Output folder for `/upskill` reports (markdown, per run). |
+| `job_search_tracker.csv` | Application tracking: company, role, URL, date applied, status, stage. Built by `/apply` and `/outcome`. |
+
+## Common Development Tasks
+
+### Run Tests
+```bash
+# Python tools (CI-equivalent):
+python -m unittest discover -s tests -t . -v
+
+# TypeScript CLI typechecks (for each tool):
+cd .agents/skills/<tool>/cli
+bun run typecheck
+```
+
+### Lint Skills and Commands
+```bash
+python tools/lint_skills.py
+```
+
+This validates:
+- SKILL.md YAML frontmatter (name, description, allowed-tools)
+- Command `.md` files (valid YAML, required frontmatter sections)
+- `.claude/settings.json` (tool allowlist validity)
+- Placeholder integrity (upstream only) — ensures template files keep `[PLACEHOLDER]` tokens
+
+### Verify LaTeX Compiles
+```bash
+# CV (lualatex):
+cd cv && lualatex -interaction=nonstopmode -halt-on-error main_example.tex
+
+# Cover letter (xelatex):
+cd cover_letters && xelatex -interaction=nonstopmode -halt-on-error cover_example.tex
+```
+
+### Install Job Search CLI Dependencies
+```bash
+# Bun (for all CLI tools):
+for tool in jobbank-search jobdanmark-search jobindex-search jobnet-search linkedin-search freehire-search; do
+  cd .agents/skills/$tool/cli && bun install && cd ../../../..
+done
+```
+
+### Test a Portal CLI Tool
+```bash
+cd .agents/skills/<portal>/cli
+bun run src/cli.ts search --help
+bun run src/cli.ts search --query "python" --limit 5 --format json
+```
+
+## Key Files to Know
+
+| File | Purpose | Edit When |
+|------|---------|-----------|
+| `CLAUDE.md` | Candidate profile + this developer guide | User runs `/setup` or edits directly; developers add guidance sections |
+| `.claude/skills/job-application-assistant/01-candidate-profile.md` | Structured CV data (education, experience, skills) | `/setup` populates; manually edit for profile updates |
+| `.claude/skills/job-application-assistant/04-job-evaluation.md` | Job evaluation scoring criteria | User defines during `/setup`; affects fit rankings |
+| `.claude/skills/job-scraper/search-queries.md` | Search strategy (priority categories, keywords, locations) | `/setup --section search` updates; can edit manually |
+| `.claude/settings.json` | Tool permissions (Read, Write, Bash, WebFetch, etc.) | Adding new tools or tightening permissions; changes trigger security checks in CI |
+| `cv/main_example.tex` | Stock CV template | Rarely; changes must maintain exactly 2 pages in stock form |
+| `cover_letters/cover_example.tex` | Stock cover letter template | Rarely; changes must maintain exactly 1 page in stock form |
+
+## Understanding the `/apply` Workflow
+
+`/apply` is the core—it takes a job posting and produces a tailored CV + cover letter. The workflow is **drafter-reviewer** with mandatory PDF compilation verification:
+
+1. **Parse** job posting (fetch URL or accept pasted text)
+2. **Evaluate fit** (score against 5 dimensions: skills, experience, culture, location, career alignment)
+3. **Draft** CV + cover letter in LaTeX from templates
+4. **Spawn reviewer** (fresh context agent) to research company and critique drafts
+5. **Revise** based on feedback
+6. **Compile & inspect** both PDFs:
+   - CV: `lualatex` → visually read PDF → verify exactly 2 pages, no orphaned titles
+   - Cover letter: `xelatex` → visually read PDF → verify exactly 1 page, signature fits
+7. **ATS-check** (extract CV's text layer with `pdftotext`, verify contact details are literal text, keyword coverage)
+8. **Present** final PDFs + verification checklist
+
+**Critical design points:**
+- All CV/cover letter claims are verified against `CLAUDE.md` — **nothing is fabricated**
+- The PDF verification loop is automatic and mandatory — "looks fine in .tex" is caught by compiling and reading the actual rendered output
+- When a CV overflows 2 pages, lines are cut by relevance to the posting (not just oldest first)
+- The reviewer is spawned fresh so it catches missed keywords and weak framing the drafter might miss
+
+## Security Model
+
+- **Permissions** (`settings.json`) are tightly scoped: Read access only to profile/template/command files; Write only to output folders (`cv/`, `cover_letters/`, `job_scraper/`, `upskill/`, `documents/applications/`); CLI access only to specific bun tool paths
+- **CI security guards** (`tools/security_guards.py`) block PRs that:
+  - Widen `settings.json` permissions
+  - Weaken `.gitignore` rules for personal data (CLAUDE.md, populated templates, etc.)
+  - Add package lifecycle scripts (npm `preinstall`, `postinstall`, etc.)
+- **Placeholder integrity** (upstream only) ensures template files keep `[PLACEHOLDER]` tokens so forks can safely commit their copies
+- Portal CLIs with restrictive ToS (linkedin-search) carry prominent personal-use-only warnings; CI does not run live portal tests
+
+## Testing and CI
+
+CI runs on every PR and push to master:
+
+| Job | What It Checks | Fails On |
+|-----|----------------|----------|
+| `lint` | Skills, commands, settings.json syntax | Missing required fields, invalid YAML, malformed tool references |
+| `security-guards` | Permissions, gitignore, package manifests | Widened permissions, weakened data protection, lifecycle scripts |
+| `python-tests` | `tests/` unittest suite | Test failures |
+| `latex-smoke` | Example CV and cover letter compile | Non-zero exit, LaTeX errors, wrong page count (upstream only) |
+| `cli-typecheck` | Each job-portal CLI's TypeScript | TypeScript errors |
+| `dependency-review` | Upstream only; new vulnerable dependencies | High-severity CVEs (requires Dependency graph enabled) |
+| `placeholder-integrity` | Upstream only; template files keep placeholders | Detected personal data in committed CLAUDE.md, templates, etc. |
+
+**Note:** CLI tools are NOT tested live against real portals in CI (network-flaky, and linkedin-search is personal-use only). Local testing stays on-demand.
+
+## PR Review Criteria (from CONTRIBUTING.md)
+
+**What gets merged:**
+- Universal customization features (`/add-template`, `/add-portal`)
+- Robustness fixes (with failing case reproduced)
+- Docs closing real gaps
+- Infrastructure reducing review burden (argued from evidence)
+
+**What gets declined:**
+- Market- or country-specific skills (one country opens the door to all)
+- Personal profile data (placeholders enforced by CI)
+- Alternative harnesses or duplicate workflow sources
+- Speculative infrastructure
+- Kitchen-sink PRs (one concern per PR)
+
+**The philosophy:** This repo is a universal template meant to be forked and adapted. Upstream stays market-agnostic and Claude-Code-native.
+
+---
+
+# Part II: Candidate Profile
 
 ## Role
 This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
@@ -13,68 +206,86 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
-
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
-- **Languages:** [YOUR_LANGUAGES]
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Name:** Alejandro García Ripalda
+- **Location:** Jerez de la Frontera, Cádiz, Spain
+- **Commute constraints:** Remote or relocation to Seville or Málaga
+- **Phone:** +34644724212
+- **Email:** alejandrogarip@live.com
+- **LinkedIn:** https://www.linkedin.com/in/alejandrogarip
+- **Languages:** English (Full Professional), French (Professional Working)
+- **Status:** Actively seeking opportunities (graduating June 2026)
+- **LinkedIn headline:** "Junior SysAdmin | Specialising in Cloud & Automation (Terraform/Docker)"
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **Higher Level Vocational Training in Networked Computer Systems Administration** (September 2024 – June 2026) - iLERNA - Albor Croft
+  - Focus: Infrastructure, DevOps, Linux/Windows administration, Docker, Terraform
+- **Bachelor's Degree in Tourism, Social Sciences and Communication** (September 2010 – June 2014) - University of Cádiz
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Junior SysAdmin** (February 2026 – June 2026) - **WATA Factory** (Jerez de la Frontera, Cádiz)
+  - Deployment and management of 15+ containerized environments using Docker, standardizing development environments
+  - Automation of routine tasks using Bash scripts, achieving 20% reduction in initial deployment times
+  - Integration into DevOps workflows and agile methodologies
+  - Advanced skills in Kubernetes deployment and GitOps (FluxCD, Bitbucket Pipelines)
+  - Research and development of LLM-based intelligent agent orchestration (LangChain, LangGraph, LangSmith)
+  - Full-stack development: backend components in Python, PostgreSQL, security implementation (2FA)
+  - Monitoring systems using CronJobs, Grafana, and Microsoft Teams integration
+
+- **Junior Server Support Technician** (February 2025 – June 2025) - **Servinport SL** (Seville)
+  - Hardware diagnostics and critical maintenance on 45+ HP and Fujitsu enterprise servers
+  - Maximized infrastructure availability and reduced downtime by 15% through preventive maintenance
+  - Secure remote storage management via SSH and PuTTY
+  - Production environment experience with hot-swap critical components
+
+- **Receptionist & Team Manager** (September 2014 – September 2025) - **Tourism Sector** (Cádiz, 11 years)
+  - Crisis management and real-time incident resolution
+  - Team coordination and operational process optimization
+  - Billing audits, budget management, and booking platform administration
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** Linux, Windows Server, Docker, Terraform, Bash, PowerShell, Agile/Scrum, Infrastructure as Code, DevOps
+- **Secondary:** Python, PostgreSQL, Kubernetes, GitHub Actions, Harness CI/CD, SSH, PuTTY
+- **Emerging:** LLM orchestration (LangChain, LangGraph, LangSmith), full-stack development, cloud platforms
+- **Languages:** Bash, PowerShell, SQL, JSON, YAML, Python, Dart, Kotlin
+- **Databases:** SQLite, PostgreSQL
+- **CI/CD & Orchestration:** GitHub Actions, Harness, FluxCD, Bitbucket Pipelines
+- **Monitoring & Observability:** Grafana, CronJobs, API monitoring
 
-### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+### Certifications & Professional Development
+- **Higher Level Vocational Training (in progress, graduating June 2026):** Networked Computer Systems Administration (ASIR)
 
-### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
-
-### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+### Awards & Recognition
+- **WATA Factory Reference Letter** (June 2026) - Commendation for engineering excellence, learning ability, and technical communication
+- **Servinport SL Reference Letter & Internship Completion Certification** (April 2024) - Recognition as fully qualified systems administration professional
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+- **Proactivity:** Demonstrates initiative in identifying areas for improvement in systems and workflows
+- **Responsibility:** High operational discipline and adherence to quality standards in production environments
+- **Learning ability:** Excellent capacity for technological assimilation and rapid skill consolidation
+- **Teamwork:** Strong camaraderie, flexibility in face of change, autonomy in work
+- **Communication:** Technical clarity in documentation and presentations; empathy toward colleagues and customers
+- **Strengths:** Problem-solving under pressure, incident management, understanding complex technical systems, adapting to new technologies
+- **Growth areas:** Expanding architectural decision-making experience, mentoring junior technicians
+- **Thrives in:** Autonomous environments with trust from manager, chaotic/fast-paced settings, collaborative engineering teams, production-critical systems
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Full-stack development combining infrastructure and application layers
+- LLM orchestration and AI-powered automation
+- Cloud platform architecture and infrastructure optimization
+- DevOps culture and continuous delivery
+- Solving complex infrastructure challenges with code
 
-### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+### Target Sectors & Role Types
+- **Primary focus:** Junior SysAdmin, Junior DevOps Engineer, Cloud Infrastructure Engineer, Platform Engineer roles
+- **Company types:** Any size (startup to enterprise), as long as remote or based in Seville/Málaga
+- **Sectors:** Technology, software development, infrastructure services, SaaS, cloud platforms
+- **Geographic scope:** Open worldwide (fully remote preferred)
 
 ### Deal-breakers
-<!-- Hard constraints on job search -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+- No on-call rotations
+- Must be remote or allow relocation to Seville/Málaga within Spain
+- Avoid pure maintenance-only roles (want development and infrastructure architecture)
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

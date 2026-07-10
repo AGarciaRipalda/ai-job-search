@@ -1,75 +1,112 @@
 # Search Queries for Job Scraper
 
-<!-- SETUP: Customize these queries based on your skills, target roles, and location -->
+**Candidate:** Alejandro García Ripalda | **Target:** Junior infrastructure/DevOps roles worldwide (remote preferred)
 
 ## Search Sites
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY])
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+**Primary (Spanish & international job boards):**
+- **linkedin.com/jobs** - LinkedIn job listings (primary source; location-flexible, worldwide)
+- **freehire.dev** - Tech job aggregator (REST API, multi-market, tech-focused)
+- **github.com/jobs** - Software engineering roles (tech-focused, often remote)
 
-Secondary (company career pages via Google):
-- Direct Google searches with `site:` filters for known target companies
+**Secondary (company career pages via Google):**
+- Direct searches for known target companies: `site:company.com careers OR jobs`
 
 ## Query Categories
 
-Queries are grouped by priority. Each query should be combined with your location terms (e.g. your city, region, or metro area) where the site supports it.
+Queries are grouped by priority and role type. Location scope: **Remote** or **Seville/Málaga preferred**; **worldwide open**.
 
-### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
+### Priority 1: Junior SysAdmin / Junior DevOps Engineer
 
 These match your strongest and most desired career direction.
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_COUNTRY]
+LinkedIn: "Junior SysAdmin" OR "Junior DevOps Engineer" AND (Docker OR Kubernetes OR Terraform)
+LinkedIn: "Junior Infrastructure Engineer" AND (DevOps OR automation OR Linux)
+LinkedIn: "SysAdmin" AND junior AND (remote OR "work from home")
+freehire.dev: --category=devops --seniority=junior --remote
 ```
 
-### Priority 2: [YOUR_DOMAIN_EXPERTISE]
+### Priority 2: Platform Engineer / Cloud Infrastructure
 
-These match your domain expertise.
-
-```
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
-site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
-```
-
-### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
-
-Adjacent roles you could pivot into.
+Domain expertise in cloud-native infrastructure and containerization.
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+LinkedIn: "Junior Platform Engineer" OR "Associate Platform Engineer" 
+LinkedIn: "Cloud Infrastructure" AND junior AND (Docker OR Kubernetes)
+LinkedIn: "Infrastructure Engineer" AND (Terraform OR "Infrastructure as Code")
+freehire.dev: --category=infrastructure --seniority=junior
 ```
 
-### Priority 4: Broader Technical / Consulting
+### Priority 3: Full-Stack DevOps / Backend Infrastructure
 
-Wider net for general technical roles.
+Adjacent roles combining infrastructure with development.
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+LinkedIn: "Junior Full-Stack" AND (DevOps OR infrastructure)
+LinkedIn: "Backend Engineer" AND (infrastructure OR DevOps OR Docker)
+LinkedIn: "Python" AND (DevOps OR infrastructure) AND junior
+freehire.dev: --category=backend --skills=devops,infrastructure
+```
+
+### Priority 4: Broader Technical / Infrastructure Consulting
+
+Wider net for general infrastructure and automation roles.
+
+```
+LinkedIn: "Infrastructure" OR "Operations" AND (automation OR scripting OR Linux)
+LinkedIn: "Junior" AND (DevOps OR SysAdmin OR "Systems Administrator")
+freehire.dev: --category=infrastructure --remote
 ```
 
 ## Location Filter
 
-When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
-- [YOUR_CITY] and surrounding areas
-- [ACCEPTABLE_AREA_1]
-- [ACCEPTABLE_AREA_2]
-- [BORDERLINE_AREA] (borderline - ~X min by transit)
-- [TOO_FAR_AREA] (too far)
+**Preferred:**
+- Remote (fully distributed teams)
+- Seville, Andalusia, Spain (open to relocation)
+- Málaga, Andalusia, Spain (open to relocation)
+
+**Acceptable:**
+- Anywhere in Spain (willing to relocate)
+- Worldwide (fully remote positions)
+
+**Avoid:**
+- On-call rotation requirements (hard deal-breaker)
+- Positions requiring permanent office presence without flexibility
+
+**Note:** Open to worldwide remote positions; geographic flexibility is high as long as work arrangements are remote or allow relocation to Seville/Málaga.
 
 ## Date Filter
 
 Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
 
+## Skill Keywords to Match
+
+Primary skills to flag in job postings (high-priority match):
+- Docker, containerization
+- Kubernetes, k8s, orchestration
+- Terraform, IaC, Infrastructure as Code
+- Bash, scripting, automation
+- Linux (Ubuntu, CentOS, RHEL)
+- DevOps, continuous delivery, CI/CD
+- GitHub Actions, GitLab CI, Harness, Jenkins
+
+Secondary skills (moderate-priority match):
+- Python (especially for infrastructure/automation)
+- PostgreSQL, SQL databases
+- Monitoring: Prometheus, Grafana, ELK
+- AWS, Azure, GCP (any cloud platform)
+- Kubernetes, container orchestration
+- LLM frameworks, AI orchestration (emerging interest)
+
 ## Adapting Queries
 
-If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
-- "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
+If Alejandro specifies a focus area:
+- "/scrape Kubernetes" → Priority 2 queries + custom Kubernetes-specific queries
+- "/scrape cloud platforms" → Priority 2 queries + AWS/Azure/GCP-specific queries
+- "/scrape Python" → Priority 3 queries + Python infrastructure focus
+- "/scrape remote" → All queries scoped to remote-work positions only
+
+## Salary Benchmark
+
+Baseline expectation: €20,000+ annual salary. If salary lookup tool is configured, check company benchmarks for SysAdmin/DevOps roles in Spain and tech sector.

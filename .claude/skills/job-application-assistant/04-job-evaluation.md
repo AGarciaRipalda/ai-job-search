@@ -16,9 +16,9 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** Linux/Windows Server administration, Docker containerization, Terraform IaC, Bash scripting, DevOps methodologies, Kubernetes, GitOps (FluxCD), infrastructure automation, PostgreSQL, incident management, Agile/Scrum
+**Moderate match areas:** Python full-stack development, SQL database design, GitHub Actions/Harness CI/CD, cloud platform concepts, monitoring/observability (Grafana), LLM orchestration frameworks (LangChain/LangGraph)
+**Weak match areas:** Advanced cloud platform services (AWS/Azure/GCP advanced features), large-scale distributed system architecture, machine learning, frontend development, project management at scale
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for?
@@ -30,9 +30,9 @@ Does work history align with what they're looking for?
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Infrastructure/systems administration (internship at Servinport), DevOps practices (WATA Factory current role), incident management and production support, Linux/Windows server configuration
+**Moderate:** Full-stack development (Python/PostgreSQL backend at WATA), LLM orchestration and AI tooling, Kubernetes operations
+**Entry-level:** Cloud architecture (knows concepts, limited hands-on), large-scale system design, security architecture, team leadership/mentorship
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -63,19 +63,20 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Transition from generalist IT support into specialized infrastructure/DevOps engineering
+- Build deep expertise in cloud platforms, containerization, and infrastructure-as-code
+- Progress toward Senior SysAdmin or Platform Engineer roles over 3-5 years
+- Combine infrastructure with development (full-stack DevOps/platform engineering path)
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+- **Tasks that energize:** Deploying and managing containerized systems, infrastructure automation, solving production incidents, building tools that accelerate development, working with Kubernetes/Terraform, learning new technologies, optimizing systems for speed/reliability
+- **Tasks that drain:** Pure maintenance-only work, repetitive manual tasks, slow decision-making processes, rigid organizational hierarchies, on-call rotations (hard constraint)
+- **Non-task factors:** High autonomy and trust from manager (critical), fast-paced/chaotic environment (energizing), collaborative engineering culture, learning opportunities, technical leadership potential
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security**: €20,000 annual salary baseline acceptable
+- **Flexibility**: Open to relocation to Seville or Málaga; strong preference for remote work; graduating June 2026 (available from May 2026 onwards)
+- **Professional development**: Seeking rapid skill growth in cloud/container technologies; wants mentorship from senior infrastructure engineers
 
 ### 6. Salary Benchmark (Optional)
 

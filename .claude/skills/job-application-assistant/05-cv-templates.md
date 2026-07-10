@@ -105,12 +105,14 @@ Write 5-7 lines that function as an "elevator pitch": a concise, compelling intr
 
 **Create 2-3 profile statement templates for your main role types:**
 
-<!-- SETUP: These are populated based on your background -->
-**For [YOUR_PRIMARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_1]
+**For Junior SysAdmin / Infrastructure Engineer roles:**
+> Junior SysAdmin specializing in containerization, infrastructure automation, and DevOps practices. Proven expertise deploying and managing Docker/Kubernetes environments, Infrastructure-as-Code with Terraform, and automating operational tasks with Bash. Demonstrated impact: 20% faster deployments through script automation, 15% downtime reduction via preventive maintenance. Thrives in fast-paced technical environments; autonomous worker who takes ownership of system reliability and continuous improvement.
 
-**For [YOUR_SECONDARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_2]
+**For Junior DevOps Engineer roles:**
+> Infrastructure engineer with hands-on experience in DevOps workflows, containerization (Docker), orchestration (Kubernetes), and CI/CD automation (GitHub Actions, Harness). Skilled in Infrastructure-as-Code (Terraform) and GitOps practices (FluxCD). Recent full-stack development work includes Python backend and PostgreSQL; comfortable working across deployment pipelines from code to production. Energized by automation, incident resolution, and building reliable systems.
+
+**For Cloud Platform / Platform Engineer roles:**
+> Junior infrastructure engineer with experience deploying, managing, and automating cloud-native systems. Proficient in Docker, Kubernetes, and Terraform for infrastructure provisioning. Recent work includes LLM orchestration research (LangChain/LangGraph), full-stack development (Python/PostgreSQL), and monitoring automation (Grafana). Quick learner who rapidly consolidates new technologies; autonomous worker who thrives in dynamic technical environments.
 
 ### Core Competencies / Skills Section (Best Practice)
 Reorder and emphasize based on the role. Use bold category labels.
