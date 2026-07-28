@@ -16,46 +16,48 @@
 
 Queries are grouped by priority and role type. Location scope: **Remote** or **Seville/Málaga preferred**; **worldwide open**.
 
-### Priority 1: Junior SysAdmin / Junior DevOps Engineer
+### Priority 1: Junior SysAdmin / Systems Administrator
 
 These match your strongest and most desired career direction.
 
 ```
-LinkedIn: "Junior SysAdmin" OR "Junior DevOps Engineer" AND (Docker OR Kubernetes OR Terraform)
-LinkedIn: "Junior Infrastructure Engineer" AND (DevOps OR automation OR Linux)
-LinkedIn: "SysAdmin" AND junior AND (remote OR "work from home")
-freehire.dev: --category=devops --seniority=junior --remote
+LinkedIn: "Junior SysAdmin" OR "Systems Administrator" AND (Linux OR Windows OR "Server Administration")
+LinkedIn: "Junior Systems Administrator" AND (remote OR "work from home")
+LinkedIn: "SysAdmin" AND junior AND (Linux OR Windows)
+freehire.dev: --category=infrastructure --seniority=junior --remote
+freehire.dev: --category=sysadmin --seniority=junior
 ```
 
-### Priority 2: Platform Engineer / Cloud Infrastructure
+### Priority 2: Infrastructure Support / Server Administration
 
-Domain expertise in cloud-native infrastructure and containerization.
-
-```
-LinkedIn: "Junior Platform Engineer" OR "Associate Platform Engineer" 
-LinkedIn: "Cloud Infrastructure" AND junior AND (Docker OR Kubernetes)
-LinkedIn: "Infrastructure Engineer" AND (Terraform OR "Infrastructure as Code")
-freehire.dev: --category=infrastructure --seniority=junior
-```
-
-### Priority 3: Full-Stack DevOps / Backend Infrastructure
-
-Adjacent roles combining infrastructure with development.
+Hands-on server and infrastructure management roles.
 
 ```
-LinkedIn: "Junior Full-Stack" AND (DevOps OR infrastructure)
-LinkedIn: "Backend Engineer" AND (infrastructure OR DevOps OR Docker)
-LinkedIn: "Python" AND (DevOps OR infrastructure) AND junior
-freehire.dev: --category=backend --skills=devops,infrastructure
+LinkedIn: "Infrastructure Support" OR "Server Administrator" AND junior AND (Linux OR Windows)
+LinkedIn: "IT Systems Administrator" AND junior AND (remote OR support)
+LinkedIn: "IT Support" OR "Technical Support" AND (infrastructure OR servers) AND junior
+freehire.dev: --category=infrastructure --seniority=junior --remote
 ```
 
-### Priority 4: Broader Technical / Infrastructure Consulting
+### Priority 3: Managed Services / 24x7 Operations
 
-Wider net for general infrastructure and automation roles.
+Support and operations roles in managed services and 24x7 environments.
 
 ```
-LinkedIn: "Infrastructure" OR "Operations" AND (automation OR scripting OR Linux)
-LinkedIn: "Junior" AND (DevOps OR SysAdmin OR "Systems Administrator")
+LinkedIn: "Managed Services" OR "24x7" OR "Operations Engineer" AND junior AND (Linux OR Windows OR infrastructure)
+LinkedIn: "Network Administrator" OR "Systems Support" AND junior AND (remote OR "work from home")
+LinkedIn: "System Engineer" AND junior AND (remote OR "work from home") AND (production OR support)
+freehire.dev: --category=infrastructure --skills=monitoring,support
+```
+
+### Priority 4: Broader Technical / IT Administration
+
+Wider net for general IT infrastructure and administration roles.
+
+```
+LinkedIn: "Linux Administrator" OR "Windows Administrator" AND (junior OR entry-level)
+LinkedIn: "IT Administrator" AND (remote OR "work from home")
+LinkedIn: "Helpdesk" OR "Technical Support" AND (infrastructure OR systems)
 freehire.dev: --category=infrastructure --remote
 ```
 
@@ -70,9 +72,9 @@ freehire.dev: --category=infrastructure --remote
 - Anywhere in Spain (willing to relocate)
 - Worldwide (fully remote positions)
 
-**Avoid:**
-- On-call rotation requirements (hard deal-breaker)
-- Positions requiring permanent office presence without flexibility
+**Acceptable:**
+- On-call rotations for 24x7 managed services (now open to consideration)
+- Permanent office presence if relocation to Seville/Málaga is included
 
 **Note:** Open to worldwide remote positions; geographic flexibility is high as long as work arrangements are remote or allow relocation to Seville/Málaga.
 
@@ -83,28 +85,28 @@ Only include jobs posted within the last 14 days, or with an application deadlin
 ## Skill Keywords to Match
 
 Primary skills to flag in job postings (high-priority match):
-- Docker, containerization
-- Kubernetes, k8s, orchestration
-- Terraform, IaC, Infrastructure as Code
-- Bash, scripting, automation
-- Linux (Ubuntu, CentOS, RHEL)
-- DevOps, continuous delivery, CI/CD
-- GitHub Actions, GitLab CI, Harness, Jenkins
+- Linux (Ubuntu, CentOS, RHEL), Windows Server
+- Bash, PowerShell, scripting, automation
+- System administration, server management
+- Active Directory, Group Policy (Windows)
+- SSH, remote administration, troubleshooting
+- Incident management, on-call support
+- Monitoring: Grafana, Prometheus, CloudWatch
 
 Secondary skills (moderate-priority match):
-- Python (especially for infrastructure/automation)
-- PostgreSQL, SQL databases
-- Monitoring: Prometheus, Grafana, ELK
-- AWS, Azure, GCP (any cloud platform)
-- Kubernetes, container orchestration
-- LLM frameworks, AI orchestration (emerging interest)
+- Docker, containerization basics
+- Networking concepts, TCP/IP
+- Cloud platforms (AWS, Azure, GCP) basics
+- Database administration (PostgreSQL, MySQL)
+- Backup/recovery, disaster recovery
+- Ticketing systems, documentation
 
 ## Adapting Queries
 
 If Alejandro specifies a focus area:
-- "/scrape Kubernetes" → Priority 2 queries + custom Kubernetes-specific queries
-- "/scrape cloud platforms" → Priority 2 queries + AWS/Azure/GCP-specific queries
-- "/scrape Python" → Priority 3 queries + Python infrastructure focus
+- "/scrape Linux" → Priority 1 queries + Linux system administration focus
+- "/scrape Windows" → Priority 1 queries + Windows Server/Active Directory focus
+- "/scrape managed services" → Priority 3 queries + MSP/24x7 operations focus
 - "/scrape remote" → All queries scoped to remote-work positions only
 
 ## Salary Benchmark

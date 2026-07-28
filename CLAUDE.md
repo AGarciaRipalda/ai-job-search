@@ -215,7 +215,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **LinkedIn:** https://www.linkedin.com/in/alejandrogarip
 - **Languages:** English (Full Professional), French (Professional Working)
 - **Status:** Actively seeking opportunities (graduating June 2026)
-- **LinkedIn headline:** "Junior SysAdmin | Specialising in Cloud & Automation (Terraform/Docker)"
+- **LinkedIn headline:** "Junior SysAdmin | Linux/Windows Server Administration & Infrastructure"
 
 ### Education
 - **Higher Level Vocational Training in Networked Computer Systems Administration** (September 2024 – June 2026) - iLERNA - Albor Croft
@@ -270,20 +270,20 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **Thrives in:** Autonomous environments with trust from manager, chaotic/fast-paced settings, collaborative engineering teams, production-critical systems
 
 ### What Excites You
-- Full-stack development combining infrastructure and application layers
-- LLM orchestration and AI-powered automation
-- Cloud platform architecture and infrastructure optimization
-- DevOps culture and continuous delivery
-- Solving complex infrastructure challenges with code
+- Server administration and infrastructure operations
+- Linux/Windows system configuration and troubleshooting
+- Incident management and production support
+- Infrastructure automation and efficiency improvements
+- Solving complex technical problems under pressure
+- 24x7 operations and managed services environments
 
 ### Target Sectors & Role Types
-- **Primary focus:** Junior SysAdmin, Junior DevOps Engineer, Cloud Infrastructure Engineer, Platform Engineer roles
+- **Primary focus:** Junior SysAdmin, Systems Administrator, Server Administrator, Infrastructure Support Engineer roles
 - **Company types:** Any size (startup to enterprise), as long as remote or based in Seville/Málaga
-- **Sectors:** Technology, software development, infrastructure services, SaaS, cloud platforms
+- **Sectors:** Technology, infrastructure services, managed IT services, enterprise IT, hosting providers
 - **Geographic scope:** Open worldwide (fully remote preferred)
 
 ### Deal-breakers
-- No on-call rotations
 - Must be remote or allow relocation to Seville/Málaga within Spain
 - Avoid pure maintenance-only roles (want development and infrastructure architecture)
 
